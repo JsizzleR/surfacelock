@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/JsizzleR/surfacelock"
+	"github.com/JsizzleR/surfacelock/internal/httpbody"
 )
 
 // httpBackend bridges the stdio front to a Streamable HTTP upstream: each
@@ -255,6 +256,7 @@ func (b *httpBackend) roundTrip(frame []byte, idRaw json.RawMessage, reqEra stri
 		b.transportFailure(idRaw, fmt.Sprintf("upstream request failed: %v", err))
 		return
 	}
+	httpbody.DropSwitched(resp)
 	defer resp.Body.Close()
 	if sid := resp.Header.Get("Mcp-Session-Id"); sid != "" {
 		b.mu.Lock()
@@ -382,6 +384,7 @@ func (b *httpBackend) notifLoop() {
 		b.mu.Unlock()
 		resp, err := b.client.Do(req)
 		if err == nil {
+			httpbody.DropSwitched(resp)
 			switch {
 			case resp.StatusCode >= 200 && resp.StatusCode <= 299 &&
 				strings.HasPrefix(resp.Header.Get("Content-Type"), "text/event-stream"):

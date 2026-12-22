@@ -24,6 +24,8 @@ import (
 	"sync"
 	"syscall"
 	"time"
+
+	"github.com/JsizzleR/surfacelock/internal/httpbody"
 )
 
 // Wire bounds. Deliberately generous for real servers (the measured corpus
@@ -142,6 +144,7 @@ func (h *HTTPConn) Roundtrip(ctx context.Context, probe string, body []byte, hdr
 		ex.Err = capString(err.Error(), 300)
 		return ex
 	}
+	httpbody.DropSwitched(resp)
 	defer resp.Body.Close()
 	ex.Status = resp.StatusCode
 	ex.RespHdr = respHeaderSubset(resp.Header)
@@ -193,6 +196,7 @@ func (h *HTTPConn) Get(ctx context.Context, probe string, hdr map[string]string)
 		ex.Err = capString(err.Error(), 300)
 		return ex
 	}
+	httpbody.DropSwitched(resp)
 	defer resp.Body.Close()
 	ex.Status = resp.StatusCode
 	ex.RespHdr = respHeaderSubset(resp.Header)
@@ -216,6 +220,7 @@ func (h *HTTPConn) Close() {
 	}
 	req.Header.Set("Mcp-Session-Id", h.sessionID)
 	if resp, err := h.Client.Do(req); err == nil {
+		httpbody.DropSwitched(resp)
 		io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
 		resp.Body.Close()
 	}

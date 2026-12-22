@@ -20,6 +20,7 @@ import (
 	"syscall"
 
 	"github.com/JsizzleR/surfacelock"
+	"github.com/JsizzleR/surfacelock/internal/httpbody"
 )
 
 type rpcError struct {
@@ -281,7 +282,12 @@ func (h *httpSession) post(ctx context.Context, method string, body []byte) (*ht
 	if h.stateless {
 		req.Header.Set("Mcp-Method", method)
 	}
-	return h.client.Do(req)
+	resp, err := h.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	httpbody.DropSwitched(resp)
+	return resp, nil
 }
 
 func (h *httpSession) call(ctx context.Context, method string, params any) (json.RawMessage, error) {
