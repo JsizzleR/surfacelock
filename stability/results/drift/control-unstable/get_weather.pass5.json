@@ -1,0 +1,1 @@
+{"description":"Get the weather for a city.","inputSchema":{"properties":{"city":{"type":"string"},"units":{"enum":["c","f"],"type":"string"},"when":{"type":"string"}},"required":["units","when","city"],"type":"object"},"name":"get_weather"}

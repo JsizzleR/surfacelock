@@ -139,6 +139,12 @@ changes.
 not a packaging choice. There is deliberately no Windows binary, wheel, or npm package
 rather than an untested one.
 
+## Does `verify` cry wolf?
+
+Measured before surfacelock was built: 44 servers, five fresh sessions each over about
+11 minutes, and every surface came back identical. The captures, the pass bar and the
+limits are in [stability/](stability/README.md).
+
 ## The format, and the era tag
 
 [SPEC.md](SPEC.md) specifies `tools.lock` v0 precisely enough for a second

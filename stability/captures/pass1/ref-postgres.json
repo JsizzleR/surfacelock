@@ -1,0 +1,32 @@
+{
+ "id": "ref-postgres",
+ "pass": 1,
+ "kind": "npx",
+ "target": "@modelcontextprotocol/server-postgres@0.6.2",
+ "started": "2026-08-12T12:43:35.250346-04:00",
+ "finished": "2026-08-12T12:43:35.776937-04:00",
+ "protocol_version": "2024-11-05",
+ "server_info": {
+  "name": "example-servers/postgres",
+  "version": "0.1.0"
+ },
+ "pages": [
+  {
+   "tools": [
+    {
+     "name": "query",
+     "description": "Run a read-only SQL query",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "sql": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "tool_count": 1
+}

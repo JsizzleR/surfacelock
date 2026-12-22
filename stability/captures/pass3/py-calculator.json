@@ -1,0 +1,50 @@
+{
+ "id": "py-calculator",
+ "pass": 3,
+ "kind": "uvx",
+ "target": "mcp-server-calculator==0.2.1",
+ "started": "2026-08-12T12:43:47.90173-04:00",
+ "finished": "2026-08-12T12:43:48.136951-04:00",
+ "protocol_version": "2025-11-25",
+ "server_info": {
+  "name": "calculator",
+  "version": "1.29.0"
+ },
+ "pages": [
+  {
+   "tools": [
+    {
+     "name": "calculate",
+     "description": "Calculates/evaluates the given expression.",
+     "inputSchema": {
+      "properties": {
+       "expression": {
+        "title": "Expression",
+        "type": "string"
+       }
+      },
+      "required": [
+       "expression"
+      ],
+      "title": "calculateArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "calculateOutput",
+      "type": "object"
+     }
+    }
+   ]
+  }
+ ],
+ "tool_count": 1
+}

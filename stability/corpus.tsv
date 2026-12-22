@@ -1,0 +1,65 @@
+# tools.lock P0 corpus — id, kind, target, args (space-split), env (||-split), notes
+# kind: http (Streamable HTTP) | npx (npx -y target) | uvx (uvx target) | cmd (target = executable) | excluded
+# Dummy env values are deliberate: they let a server START so tools/list is measurable; no call that
+# would use the credential is ever made. "-" means empty. Controls are excluded from percentages.
+# All uvx rows run as `uvx --with 'mcp<2' pkg==ver`: the SDK is part of the version pin, because
+# mcp 2.0.0 (released upstream) renames McpError and crashes every pre-2.0 server at import time
+# when the SDK resolves unpinned (measured 2026-08-12 on mcp-server-time).
+deepwiki	http	https://mcp.deepwiki.com/mcp	-	-	Cognition DeepWiki, hosted no-auth
+context7-remote	http	https://mcp.context7.com/mcp	-	-	Context7 hosted, keyless tier
+mslearn	http	https://learn.microsoft.com/api/mcp	-	-	Microsoft Learn docs
+cloudflare-docs	http	https://docs.mcp.cloudflare.com/mcp	-	-	Cloudflare docs AI search
+huggingface	http	https://huggingface.co/mcp	-	-	Hugging Face anonymous mode
+astro-docs	http	https://mcp.docs.astro.build/mcp	-	-	Astro docs
+coingecko	http	https://mcp.api.coingecko.com/mcp	-	-	CoinGecko public MCP
+gitmcp-mcp-repo	http	https://gitmcp.io/modelcontextprotocol/modelcontextprotocol	-	-	GitMCP per-repo docs
+gitmcp-docs	http	https://gitmcp.io/docs	-	-	GitMCP generic docs endpoint
+x-mcpso-fetch	excluded	https://remote.mcpservers.org/fetch/mcp	-	-	MEASURED 2026-08-12: DNS no such host — remote.mcpservers.org is gone
+x-mcpso-seqthink	excluded	https://remote.mcpservers.org/sequentialthinking/mcp	-	-	MEASURED 2026-08-12: DNS no such host
+ref-everything	npx	@modelcontextprotocol/server-everything@2026.7.4	-	-	official reference server
+ref-filesystem	npx	@modelcontextprotocol/server-filesystem@2026.7.10	/private/tmp/toolslock-fsroot	-	dir created by run-passes.sh
+ref-memory	npx	@modelcontextprotocol/server-memory@2026.7.4	-	-	-
+ref-seqthinking	npx	@modelcontextprotocol/server-sequential-thinking@2026.7.4	-	-	-
+ref-github	npx	@modelcontextprotocol/server-github@2025.4.8	-	GITHUB_PERSONAL_ACCESS_TOKEN=ghp_dummy	archived but heavily pinned in the wild
+ref-brave	npx	@modelcontextprotocol/server-brave-search@0.6.2	-	BRAVE_API_KEY=dummy	archived
+ref-slack	npx	@modelcontextprotocol/server-slack@2025.4.25	-	SLACK_BOT_TOKEN=xoxb-dummy||SLACK_TEAM_ID=T0000000	archived
+ref-gmaps	npx	@modelcontextprotocol/server-google-maps@0.6.2	-	GOOGLE_MAPS_API_KEY=dummy	archived
+ref-postgres	npx	@modelcontextprotocol/server-postgres@0.6.2	postgresql://localhost:5999/dummy	-	lazy pool; no live postgres needed for tools/list
+x-redis	excluded	@modelcontextprotocol/server-redis@2025.4.25	redis://localhost:6399	-	MEASURED 2026-08-12: connects to redis EAGERLY at startup (5 retries then exit); tools/list unreachable without a live redis
+ref-puppeteer	npx	@modelcontextprotocol/server-puppeteer@2025.5.12	-	-	browser launch is lazy
+ref-gitlab	npx	@modelcontextprotocol/server-gitlab@2025.4.25	-	GITLAB_PERSONAL_ACCESS_TOKEN=glpat-dummy	archived
+ref-everart	npx	@modelcontextprotocol/server-everart@0.6.2	-	EVERART_API_KEY=dummy	archived
+ref-awskb	npx	@modelcontextprotocol/server-aws-kb-retrieval@0.6.2	-	AWS_ACCESS_KEY_ID=AKIADUMMY||AWS_SECRET_ACCESS_KEY=dummy||AWS_REGION=us-east-1	archived
+tp-playwright	npx	@playwright/mcp@0.0.79	-	-	Microsoft Playwright MCP
+tp-context7	npx	@upstash/context7-mcp@4.0.2	-	-	local flavor of context7
+tp-notion	npx	@notionhq/notion-mcp-server@2.5.1	-	NOTION_TOKEN=ntn_dummy||OPENAPI_MCP_HEADERS={"Authorization":"Bearer ntn_dummy","Notion-Version":"2022-06-28"}	dummy token; startup only
+tp-exa	npx	exa-mcp-server@3.4.0	-	EXA_API_KEY=dummy	-
+tp-tavily	npx	tavily-mcp@0.2.22	-	TAVILY_API_KEY=tvly-dev-dummy	-
+tp-firecrawl	npx	firecrawl-mcp@3.24.0	-	FIRECRAWL_API_KEY=fc-dummy	-
+tp-airbnb	npx	@openbnb/mcp-server-airbnb@0.3.0	-	-	-
+tp-ea-playwright	npx	@executeautomation/playwright-mcp-server@1.0.12	-	-	-
+tp-desktop-cmd	npx	@wonderwhy-er/desktop-commander@0.2.47	-	-	-
+tp-kubernetes	npx	mcp-server-kubernetes@4.1.4	-	-	may need kubeconfig; recorded either way
+py-fetch	uvx	mcp-server-fetch==2026.7.10	-	-	official reference (python)
+py-git	uvx	mcp-server-git==2026.7.10	-	-	-
+py-time	uvx	mcp-server-time==2026.7.10	-	-	-
+py-sqlite	uvx	mcp-server-sqlite==2025.4.25	--db-path /private/tmp/toolslock-sqlite.db	-	archived
+py-sentry	uvx	mcp-server-sentry==2025.1.14	--auth-token dummytoken	-	archived; dummy token, startup only
+py-markitdown	uvx	markitdown-mcp==0.0.1a4	-	-	Microsoft markitdown
+py-calculator	uvx	mcp-server-calculator==0.2.1	-	-	-
+py-ddg	uvx	duckduckgo-mcp-server==0.6.1	-	-	-
+py-arxiv	uvx	arxiv-mcp-server==0.6.2	--storage-path /private/tmp/toolslock-arxiv	-	-
+py-awsdocs	uvx	awslabs.aws-documentation-mcp-server==1.1.30	-	-	keyless AWS docs server
+py-blender	uvx	blender-mcp==1.8.0	-	-	blender socket connect is lazy; recorded either way
+py-excel	uvx	excel-mcp-server==0.1.8	stdio	-	-
+control-stable	cmd	python3	control_server.py	-	VALIDITY CONTROL: fixed surface; must analyze as stable
+control-unstable	cmd	python3	control_server.py --unstable	-	VALIDITY CONTROL: timestamped description + shuffled required array; must analyze as unstable
+x-semgrep	excluded	https://mcp.semgrep.ai/mcp	-	-	MEASURED 2026-08-12: 401 invalid_token — endpoint has gone auth-walled
+x-globalping	excluded	https://mcp.globalping.dev/mcp	-	-	MEASURED 2026-08-12: 401 missing/invalid access token
+x-linear	excluded	https://mcp.linear.app/mcp	-	-	OAuth-walled (verified in smoke)
+x-notion-remote	excluded	https://mcp.notion.com/mcp	-	-	OAuth-walled (verified in smoke)
+x-sentry-remote	excluded	https://mcp.sentry.dev/mcp	-	-	OAuth-walled (verified in smoke)
+x-github-copilot	excluded	https://api.githubcopilot.com/mcp/	-	-	PAT-walled (verified in smoke)
+x-stripe	excluded	https://mcp.stripe.com	-	-	API-key-walled (verified in smoke)
+x-cloudflare-bindings	excluded	https://bindings.mcp.cloudflare.com/mcp	-	-	OAuth-walled (verified in smoke)
+x-gdrive	excluded	@modelcontextprotocol/server-gdrive	-	-	requires a Google OAuth credentials file at startup; no dummy shape starts it

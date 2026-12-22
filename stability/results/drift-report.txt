@@ -1,0 +1,14 @@
+
+== control-unstable (5 distinct surfaces over 5 ok calls) ==
+pass1 vs pass2: +0 -0 ~2
+  ~ convert_units: description; timestamp-like content present (class b?) — verify in drift files
+  ~ get_weather: schema; array-order-only (class a)
+pass1 vs pass3: +0 -0 ~2
+  ~ convert_units: description; timestamp-like content present (class b?) — verify in drift files
+  ~ get_weather: schema; array-order-only (class a)
+pass1 vs pass4: +0 -0 ~2
+  ~ convert_units: description; timestamp-like content present (class b?) — verify in drift files
+  ~ get_weather: schema; array-order-only (class a)
+pass1 vs pass5: +0 -0 ~2
+  ~ convert_units: description; timestamp-like content present (class b?) — verify in drift files
+  ~ get_weather: schema; array-order-only (class a)

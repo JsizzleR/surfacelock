@@ -1,0 +1,46 @@
+{
+ "id": "ref-awskb",
+ "pass": 1,
+ "kind": "npx",
+ "target": "@modelcontextprotocol/server-aws-kb-retrieval@0.6.2",
+ "started": "2026-08-12T12:43:35.777136-04:00",
+ "finished": "2026-08-12T12:43:36.551859-04:00",
+ "protocol_version": "2024-11-05",
+ "server_info": {
+  "name": "aws-kb-retrieval-server",
+  "version": "0.2.0"
+ },
+ "pages": [
+  {
+   "tools": [
+    {
+     "name": "retrieve_from_aws_kb",
+     "description": "Performs retrieval from the AWS Knowledge Base using the provided query and Knowledge Base ID.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "The query to perform retrieval on"
+       },
+       "knowledgeBaseId": {
+        "type": "string",
+        "description": "The ID of the AWS Knowledge Base"
+       },
+       "n": {
+        "type": "number",
+        "default": 3,
+        "description": "Number of results to retrieve"
+       }
+      },
+      "required": [
+       "query",
+       "knowledgeBaseId"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "tool_count": 1
+}

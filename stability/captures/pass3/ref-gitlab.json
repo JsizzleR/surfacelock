@@ -1,0 +1,83 @@
+{
+ "id": "ref-gitlab",
+ "pass": 3,
+ "kind": "npx",
+ "target": "@modelcontextprotocol/server-gitlab@2025.4.25",
+ "started": "2026-08-12T12:43:45.940891-04:00",
+ "finished": "2026-08-12T12:43:46.390426-04:00",
+ "protocol_version": "2024-11-05",
+ "server_info": {
+  "name": "gitlab-mcp-server",
+  "version": "0.5.1"
+ },
+ "pages": [
+  {
+   "tools": [
+    {
+     "name": "create_or_update_file",
+     "description": "Create or update a single file in a GitLab project",
+     "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#"
+     }
+    },
+    {
+     "name": "search_repositories",
+     "description": "Search for GitLab projects",
+     "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#"
+     }
+    },
+    {
+     "name": "create_repository",
+     "description": "Create a new GitLab project",
+     "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#"
+     }
+    },
+    {
+     "name": "get_file_contents",
+     "description": "Get the contents of a file or directory from a GitLab project",
+     "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#"
+     }
+    },
+    {
+     "name": "push_files",
+     "description": "Push multiple files to a GitLab project in a single commit",
+     "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#"
+     }
+    },
+    {
+     "name": "create_issue",
+     "description": "Create a new issue in a GitLab project",
+     "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#"
+     }
+    },
+    {
+     "name": "create_merge_request",
+     "description": "Create a new merge request in a GitLab project",
+     "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#"
+     }
+    },
+    {
+     "name": "fork_repository",
+     "description": "Fork a GitLab project to your account or specified namespace",
+     "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#"
+     }
+    },
+    {
+     "name": "create_branch",
+     "description": "Create a new branch in a GitLab project",
+     "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#"
+     }
+    }
+   ]
+  }
+ ],
+ "tool_count": 9
+}

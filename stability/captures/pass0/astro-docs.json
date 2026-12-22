@@ -1,0 +1,39 @@
+{
+ "id": "astro-docs",
+ "pass": 0,
+ "kind": "http",
+ "target": "https://mcp.docs.astro.build/mcp",
+ "started": "2026-08-12T12:41:55.383932-04:00",
+ "finished": "2026-08-12T12:41:55.567944-04:00",
+ "protocol_version": "2025-06-18",
+ "server_info": {
+  "name": "Astro Docs server",
+  "version": "1.0.0"
+ },
+ "pages": [
+  {
+   "tools": [
+    {
+     "name": "search_astro_docs",
+     "title": "Search Astro Docs",
+     "description": "Search the official Astro framework docs",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "Search query"
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+     }
+    }
+   ]
+  }
+ ],
+ "tool_count": 1
+}

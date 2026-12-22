@@ -1,0 +1,62 @@
+{
+ "id": "control-stable",
+ "pass": 3,
+ "kind": "cmd",
+ "target": "python3",
+ "started": "2026-08-12T12:43:48.414339-04:00",
+ "finished": "2026-08-12T12:43:48.443855-04:00",
+ "protocol_version": "2026-07-28",
+ "server_info": {
+  "name": "toolslock-control",
+  "version": "0.1.0"
+ },
+ "pages": [
+  {
+   "tools": [
+    {
+     "name": "get_weather",
+     "description": "Get the weather for a city.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string"
+       },
+       "units": {
+        "type": "string",
+        "enum": [
+         "c",
+         "f"
+        ]
+       },
+       "when": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city",
+       "units",
+       "when"
+      ]
+     }
+    },
+    {
+     "name": "convert_units",
+     "description": "Convert a value between measurement units.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "value"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "tool_count": 2
+}

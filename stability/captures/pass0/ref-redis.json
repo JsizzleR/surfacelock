@@ -1,0 +1,10 @@
+{
+ "id": "ref-redis",
+ "pass": 0,
+ "kind": "npx",
+ "target": "@modelcontextprotocol/server-redis@2025.4.25",
+ "started": "2026-08-12T12:41:40.862793-04:00",
+ "finished": "2026-08-12T12:42:13.851577-04:00",
+ "tool_count": 0,
+ "error": "initialize: initialize: server closed stdout"
+}

@@ -1,0 +1,36 @@
+{
+ "id": "py-sentry",
+ "pass": 5,
+ "kind": "uvx",
+ "target": "mcp-server-sentry==2025.1.14",
+ "started": "2026-08-12T12:54:58.9541-04:00",
+ "finished": "2026-08-12T12:54:59.259746-04:00",
+ "protocol_version": "2025-11-25",
+ "server_info": {
+  "name": "sentry",
+  "version": "0.4.1"
+ },
+ "pages": [
+  {
+   "tools": [
+    {
+     "name": "get_sentry_issue",
+     "description": "Retrieve and analyze a Sentry issue by ID or URL. Use this tool when you need to:\n                - Investigate production errors and crashes\n                - Access detailed stacktraces from Sentry\n                - Analyze error patterns and frequencies\n                - Get information about when issues first/last occurred\n                - Review error counts and status",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "issue_id_or_url": {
+        "type": "string",
+        "description": "Sentry issue ID or URL to analyze"
+       }
+      },
+      "required": [
+       "issue_id_or_url"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "tool_count": 1
+}

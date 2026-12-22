@@ -1,0 +1,10 @@
+{
+ "id": "mcpso-seqthink",
+ "pass": 0,
+ "kind": "http",
+ "target": "https://remote.mcpservers.org/sequentialthinking/mcp",
+ "started": "2026-08-12T12:41:59.018814-04:00",
+ "finished": "2026-08-12T12:41:59.020228-04:00",
+ "tool_count": 0,
+ "error": "initialize: Post \"https://remote.mcpservers.org/sequentialthinking/mcp\": dial tcp: lookup remote.mcpservers.org: no such host"
+}

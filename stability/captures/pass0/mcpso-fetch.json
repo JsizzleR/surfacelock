@@ -1,0 +1,10 @@
+{
+ "id": "mcpso-fetch",
+ "pass": 0,
+ "kind": "http",
+ "target": "https://remote.mcpservers.org/fetch/mcp",
+ "started": "2026-08-12T12:41:55.349498-04:00",
+ "finished": "2026-08-12T12:41:55.383774-04:00",
+ "tool_count": 0,
+ "error": "initialize: Post \"https://remote.mcpservers.org/fetch/mcp\": dial tcp: lookup remote.mcpservers.org: no such host"
+}

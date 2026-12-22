@@ -1,0 +1,37 @@
+{
+ "id": "py-markitdown",
+ "pass": 1,
+ "kind": "uvx",
+ "target": "markitdown-mcp==0.0.1a4",
+ "started": "2026-08-12T12:43:37.935251-04:00",
+ "finished": "2026-08-12T12:43:38.539288-04:00",
+ "protocol_version": "2024-11-05",
+ "server_info": {
+  "name": "markitdown",
+  "version": "1.8.1"
+ },
+ "pages": [
+  {
+   "tools": [
+    {
+     "name": "convert_to_markdown",
+     "description": "Convert a resource described by an http:, https:, file: or data: URI to markdown",
+     "inputSchema": {
+      "properties": {
+       "uri": {
+        "title": "Uri",
+        "type": "string"
+       }
+      },
+      "required": [
+       "uri"
+      ],
+      "title": "convert_to_markdownArguments",
+      "type": "object"
+     }
+    }
+   ]
+  }
+ ],
+ "tool_count": 1
+}
